@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique Ventas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Sistema Web de Ventas - Boutique</h1>
+      <p>Gestiona productos, proveedores y ventas desde un solo lugar.</p>
+    </header>
+
+    <main class="container">
+      <section class="cards-overview" aria-label="Resumen general">
+        <article class="card">
+          <h2>Total de productos</h2>
+          <p id="total-products">0</p>
+        </article>
+        <article class="card">
+          <h2>Total de proveedores</h2>
+          <p id="total-suppliers">0</p>
+        </article>
+        <article class="card">
+          <h2>Ventas del día</h2>
+          <p id="daily-sales">$0.00</p>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Módulos del sistema">
+        <button class="tab active" data-tab="productos">Productos</button>
+        <button class="tab" data-tab="proveedores">Proveedores</button>
+        <button class="tab" data-tab="ventas">Ventas</button>
+      </nav>
+
+      <section id="productos" class="tab-content active">
+        <h2>Módulo de Productos</h2>
+        <form id="product-form" class="form-grid">
+          <input type="hidden" id="product-id" />
+          <label>
+            Nombre
+            <input type="text" id="product-name" required />
+          </label>
+          <label>
+            Categoría
+            <input type="text" id="product-category" required />
+          </label>
+          <label>
+            Precio
+            <input type="number" id="product-price" min="0.01" step="0.01" required />
+          </label>
+          <label>
+            Stock
+            <input type="number" id="product-stock" min="0" step="1" required />
+          </label>
+          <button type="submit">Guardar producto</button>
+          <button type="button" id="product-cancel" class="secondary">Cancelar</button>
+        </form>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="proveedores" class="tab-content">
+        <h2>Módulo de Proveedores</h2>
+        <form id="supplier-form" class="form-grid">
+          <input type="hidden" id="supplier-id" />
+          <label>
+            Nombre
+            <input type="text" id="supplier-name" required />
+          </label>
+          <label>
+            Empresa
+            <input type="text" id="supplier-company" required />
+          </label>
+          <label>
+            Teléfono
+            <input type="tel" id="supplier-phone" required />
+          </label>
+          <label>
+            Correo
+            <input type="email" id="supplier-email" required />
+          </label>
+          <button type="submit">Guardar proveedor</button>
+          <button type="button" id="supplier-cancel" class="secondary">Cancelar</button>
+        </form>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Empresa</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="suppliers-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ventas" class="tab-content">
+        <h2>Módulo de Ventas</h2>
+        <form id="sale-form" class="form-grid">
+          <label>
+            Producto
+            <select id="sale-product" required></select>
+          </label>
+          <label>
+            Cantidad
+            <input type="number" id="sale-quantity" min="1" step="1" required />
+          </label>
+          <label>
+            Cliente
+            <input type="text" id="sale-customer" required />
+          </label>
+          <button type="submit">Registrar venta</button>
+        </form>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Cliente</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="sales-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
